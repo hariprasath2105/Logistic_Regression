@@ -1,76 +1,69 @@
+# 🏦 Bank Loan Approval Predictor (Logistic Regression + Flask)
 
-# 🌸 Iris Flower Species Predictor (Naive Bayes + Flask)
-
-This is a simple Flask web application that uses a **Naive Bayes classifier** to predict the species of an Iris flower based on **only two inputs**: Petal Length and Petal Width.
+This web app predicts whether a person is likely to be approved for a personal loan based on a few financial and personal details. It uses a **Logistic Regression model** trained on a simplified bank loan dataset.
 
 ---
 
-## 🧠 Overview
+## 📊 Features Used
 
-The app is built using:
-- **Python**
-- **Flask** (for the backend)
-- **HTML/CSS** (for a simple UI)
-- **scikit-learn** (for machine learning)
+The model uses only 5 key inputs for prediction:
+- **Age**
+- **Annual Income**
+- **Family Size**
+- **Credit Card Average Spending (CCAvg)**
+- **Education Level**
 
-The model was trained on the classic **Iris dataset** using only the most informative features: `PetalLength` and `PetalWidth`.
+These were selected based on correlation analysis and model performance.
+
+---
+
+## 🧠 Tech Stack
+
+- **Python 3**
+- **Flask** (Backend web framework)
+- **HTML/CSS** (Frontend UI)
+- **scikit-learn** (Machine Learning)
+- **StandardScaler** (Data normalization)
 
 ---
 
 ## 📁 Project Structure
 
+
+
 ```
-iris-naivebayes-app/
+bank-loan-predictor-app/
 │
-├── model.py               # Trains and saves the model and label encoder
-├── iris.data              # Raw dataset
-├── model.pkl              # Trained Naive Bayes model
-├── label_encoder.pkl      # LabelEncoder to decode predictions
-├── app.py                 # Flask app
+├── model.py 
+├── bank_loan.csv 
+├── scaler.pkl
+├── model.pkl 
+├── app.py 
+│
 ├── templates/
-│   └── index.html         # Web interface
+│ └── index.html 
+│
 ├── static/
-│   └── style.css          # Gradient-styled UI
-└── README.md              # This file
+│ └── style.css 
+│
+└── README.md
 ```
-
----
-
-## 🚀 How It Works
-
-1. User inputs:
-   - Petal Length (cm)
-   - Petal Width (cm)
-
-2. The Flask backend sends these to the pre-trained model (`model.pkl`)
-3. The model predicts one of:
-   - `Iris-setosa`
-   - `Iris-versicolor`
-   - `Iris-virginica`
-
-4. Result is shown on the webpage.
 
 ---
 
 ## 🔧 Installation
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/your-username/iris-naivebayes-app.git
-cd iris-naivebayes-app
-```
-
-### 2. Install Dependencies
+### 1. Install Dependencies
 ```bash
 pip install flask scikit-learn pandas numpy
 ```
 
-### 3. Train the Model (if not already)
+### 2. Train the Model (if not already)
 ```bash
 python model.py
 ```
 
-### 4. Run the Flask App
+### 3. Run the Flask App
 ```bash
 python app.py
 ```
@@ -82,13 +75,18 @@ Then visit: [http://localhost:5000](http://localhost:5000)
 ## 🖥️ Sample UI
 
 **Input**:
-- Petal Length: 4.5
-- Petal Width: 1.3
+
+- Age: 35
+- Income: 80
+- Family: 2
+- CCAvg: 2.5
+- Education: Graduate (2)
+<img width="688" height="601" alt="image" src="https://github.com/user-attachments/assets/75cc4d3b-b652-4a9e-90a6-59cb07fcadd5" />
+
 
 **Output**:
-```
-Predicted Species: Iris-versicolor
-```
+
+<img width="688" height="601" alt="image" src="https://github.com/user-attachments/assets/ea15d739-9b75-4cf7-bd2b-d893cdc8aaec" />
 
 ---
 
